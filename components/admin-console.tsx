@@ -540,8 +540,7 @@ export default function AdminConsole() {
       const name = selectedCourse.course;
       const slug = selectedCourse.slug;
       setConfirmDeleteBank(false);
-      setAdminTargetSlug("");
-      setSelectedSlug("");
+      updateAdminUrl("banks", "");
       setBankData(null);
       handleBankDeleted(slug);
       showToast(`已删除题库《${name}》`);

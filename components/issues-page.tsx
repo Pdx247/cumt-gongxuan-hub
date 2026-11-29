@@ -578,7 +578,7 @@ export default function IssuesPage() {
             {formError && <p className="auth-error" role="alert">{formError}</p>}
 
             <div className="issue-form-actions">
-              <button type="button" className="issues-ghost-btn" disabled={submitting} onClick={() => setCreateOpen(false)}>
+              <button type="button" className="issues-ghost-btn" disabled={submitting} onClick={closeCreateModal}>
                 取消
               </button>
               <button type="button" className="issues-new-btn compact" disabled={submitting} onClick={() => void submitCreate()}>

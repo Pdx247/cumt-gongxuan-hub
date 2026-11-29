@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+.next
+dist
+services
+data
+deploy
+.env
+.env.*
+*.log
+docker-compose.yml
+README.md

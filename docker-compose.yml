@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gongxuan_beikao}
+      POSTGRES_USER: ${DB_USER:-gongxuan_app}
+      POSTGRES_PASSWORD: ${DB_PASS:-change_me_db_password}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-gongxuan_app} -d ${POSTGRES_DB:-gongxuan_beikao}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: peidongxu/cumt-gongxuan-backend:latest
+    build:
+      context: ./services/java-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3091
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-gongxuan_beikao}
+      DB_USER: ${DB_USER:-gongxuan_app}
+      DB_PASS: ${DB_PASS:-change_me_db_password}
+      AUTH_SECRET: ${AUTH_SECRET:-change_me_random_secret}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      QUESTION_DATA_DIR: /data
+      EXAM_SCHEDULE_FILE: /data/exam-schedule.json
+      SUPER_ADMIN_EMAILS: ${SUPER_ADMIN_EMAILS:-}
+      ALLOW_DIRECT_REGISTER: ${ALLOW_DIRECT_REGISTER:-true}
+    volumes:
+      - ./data:/data
+
+  frontend:
+    image: peidongxu/cumt-gongxuan-frontend:latest
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - backend
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  pg_data:

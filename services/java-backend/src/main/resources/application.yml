@@ -1,0 +1,32 @@
+server:
+  address: ${HOST:127.0.0.1}
+  port: ${PORT:3091}
+
+spring:
+  application:
+    name: gongxuan-java-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/gongxuan_beikao}
+    username: ${DB_USER:gongxuan_app}
+    password: ${DB_PASS:CHANGE_ME_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${PG_POOL_MAX:10}
+      minimum-idle: 2
+  sql:
+    init:
+      mode: always
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+  jackson:
+    default-property-inclusion: non_null
+
+gongxuan:
+  data-dir: ${QUESTION_DATA_DIR:./data}
+  exam-schedule-file: ${EXAM_SCHEDULE_FILE:}
+  auth-secret: ${AUTH_SECRET:CHANGE_ME_AUTH_SECRET}
+  cookie-secure: ${COOKIE_SECURE:false}
+  super-admin-emails: ${SUPER_ADMIN_EMAILS:}
+  allow-direct-register: ${ALLOW_DIRECT_REGISTER:true}

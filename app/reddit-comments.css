@@ -1,0 +1,1204 @@
+/* ==========================================================================
+   Reddit (Shreddit) Curved-Branch Nested Thread System
+   ========================================================================== */
+
+.rd-section {
+  --rd-line: #d6dce2;
+  --rd-line-hover: #0045ac;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rd-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rd-section-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f1a1c;
+}
+
+.rd-section-title svg {
+  width: 18px;
+  height: 18px;
+  color: #576f76;
+}
+
+.rd-count-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: #576f76;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #eaedef;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Embedded Course Red/Black Bar inside Course Discussion */
+.rd-rb-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 14px;
+  border: 1px solid #e5eaee;
+  border-radius: 14px;
+  background: #f8fafb;
+  flex-wrap: wrap;
+}
+
+.rd-rb-metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.rd-rb-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f1a1c;
+  white-space: nowrap;
+}
+
+.rd-rb-verdict i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #94a3b8;
+}
+
+.rd-rb-verdict.is-red { color: #c81e1e; }
+.rd-rb-verdict.is-red i { background: #ef4444; }
+.rd-rb-verdict.is-black { color: #1e293b; }
+.rd-rb-verdict.is-black i { background: #334155; }
+.rd-rb-verdict.is-mixed { color: #475569; }
+.rd-rb-verdict.is-mixed i { background: #64748b; }
+
+.rd-rb-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+}
+
+.rd-rb-bar {
+  width: 96px;
+  height: 5px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  display: flex;
+}
+
+.rd-rb-bar-red { background: #dc2626; }
+.rd-rb-bar-black { background: #334155; }
+
+.rd-rb-stat {
+  font-size: 12px;
+  color: #576f76;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rd-rb-stat strong {
+  color: #0f1a1c;
+  font-weight: 700;
+}
+
+.rd-rb-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Reddit Pill Composer */
+.rd-composer {
+  border: 1px solid #d1d9df;
+  border-radius: 20px;
+  background: #ffffff;
+  transition: border-color 0.14s, box-shadow 0.14s;
+  overflow: hidden;
+}
+
+.rd-composer.rd-inline-reply {
+  border-radius: 16px;
+}
+
+.rd-composer:focus-within {
+  border-color: #0045ac;
+  box-shadow: 0 0 0 2px rgba(0, 69, 172, 0.1);
+}
+
+.rd-composer textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 16px 6px;
+  border: 0;
+  background: transparent;
+  color: #0f1a1c;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 44px;
+  outline: none;
+}
+
+.rd-composer textarea::placeholder {
+  color: #82959b;
+}
+
+.rd-composer-rb-box {
+  margin: 4px 12px 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6f8f9;
+  border: 1px solid #e5eaee;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rd-rb-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rd-rb-choice {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #d1d9df;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rd-rb-choice.is-red.active {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.rd-rb-choice.is-black.active {
+  border-color: #334155;
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.rd-rb-semester-input {
+  height: 30px;
+  width: 96px;
+  padding: 0 10px;
+  border: 1px solid #d1d9df;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f1a1c;
+  font-size: 12px;
+  outline: none;
+}
+
+.rd-rb-semester-input:focus {
+  border-color: #0045ac;
+}
+
+.rd-rb-presets {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rd-rb-preset {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #d9e0e5;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #576f76;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rd-rb-preset.active {
+  border-color: #0045ac;
+  background: #e8f0fe;
+  color: #0045ac;
+  font-weight: 600;
+}
+
+.rd-composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px 8px 14px;
+  background: #ffffff;
+  flex-wrap: wrap;
+}
+
+.rd-composer-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rd-composer-chars {
+  font-size: 11.5px;
+  color: #82959b;
+  font-variant-numeric: tabular-nums;
+}
+
+.rd-composer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Reddit Pill Buttons */
+.rd-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #eaedef;
+  color: #0f1a1c;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, opacity 0.14s;
+}
+
+.rd-pill-btn:hover:not(:disabled) {
+  background: #dce2e6;
+}
+
+.rd-pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rd-pill-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.rd-pill-btn.is-primary {
+  background: #0045ac;
+  color: #ffffff;
+}
+
+.rd-pill-btn.is-primary:hover:not(:disabled) {
+  background: #00398f;
+}
+
+.rd-pill-btn.is-active-toggle {
+  background: #e8f0fe;
+  color: #0045ac;
+}
+
+.rd-pill-btn.is-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.rd-pill-btn.is-danger:hover:not(:disabled) {
+  background: #fecaca;
+}
+
+.rd-guest-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border: 1px solid #d9e0e5;
+  border-radius: 999px;
+  background: #f8fafb;
+  font-size: 13px;
+  color: #576f76;
+}
+
+/* Filter Row */
+.rd-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rd-filter-chip {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #576f76;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rd-filter-chip:hover,
+.rd-filter-chip.active {
+  background: #eaedef;
+  color: #0f1a1c;
+}
+
+.rd-filter-chip span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #82959b;
+}
+
+/* ==========================================================================
+   Exact Shreddit Nested Tree with Rounded L-Branch Connectors
+   Avatar = 28px (center x = 14px); Gutter + gap = 28 + 10 = 38px;
+   Child indent = 38px => parent trunk sits at left: -24px!
+   ========================================================================== */
+.rd-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rd-node {
+  position: relative;
+}
+
+.rd-node-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+}
+
+.rd-node.is-collapsed .rd-node-row {
+  align-items: center;
+}
+
+.rd-gutter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rd-avatar-btn,
+.rd-avatar-static {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  z-index: 2;
+}
+
+.rd-avatar-btn {
+  cursor: pointer;
+}
+
+/* Vertical line from below avatar down to the ⊖ button */
+.rd-trunk-hit {
+  flex: 1;
+  width: 24px;
+  min-height: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+}
+
+.rd-trunk-line {
+  width: 1.5px;
+  height: 100%;
+  background: var(--rd-line);
+  transition: background 0.14s;
+}
+
+.rd-trunk-hit:hover .rd-trunk-line,
+.rd-collapse-circle:hover ~ .rd-trunk-tail {
+  background: var(--rd-line-hover);
+}
+
+/* Circular ⊖ / ⊕ collapse button positioned right on the trunk at action-row level */
+.rd-collapse-circle {
+  width: 20px;
+  height: 20px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #576f76;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  z-index: 2;
+  transition: color 0.14s, background 0.14s;
+}
+
+.rd-collapse-circle:hover {
+  color: #0f1a1c;
+  background: #eaedef;
+}
+
+.rd-collapse-circle svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+
+.rd-collapse-circle.is-plus {
+  margin: 0;
+}
+
+/* Connecting stem directly below ⊖ into .rd-children */
+.rd-trunk-tail {
+  width: 1.5px;
+  height: 4px;
+  background: var(--rd-line);
+  flex: none;
+}
+
+/* Nested Children Container & Curved L-Connectors */
+.rd-children {
+  position: relative;
+  padding-left: 38px;
+}
+
+.rd-branch {
+  position: relative;
+  padding-top: 10px;
+}
+
+/* Continuous vertical trunk for non-last siblings */
+.rd-branch:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: -24.75px;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--rd-line);
+  pointer-events: none;
+}
+
+/* Iconic Reddit curved L-connector (12px rounded corner) into child avatar center (y = 10 + 14 = 24px) */
+.rd-branch::after {
+  content: "";
+  position: absolute;
+  left: -24.75px;
+  top: 0;
+  width: 23px;
+  height: 24px;
+  border-left: 1.5px solid var(--rd-line);
+  border-bottom: 1.5px solid var(--rd-line);
+  border-bottom-left-radius: 12px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* Main Content Column */
+.rd-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rd-meta {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  line-height: 1.35;
+}
+
+.rd-author-btn,
+.rd-author-name {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0f1a1c;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rd-author-name {
+  cursor: default;
+}
+
+.rd-author-btn:hover {
+  text-decoration: underline;
+}
+
+.rd-op-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0066ff;
+}
+
+.rd-dot {
+  color: #82959b;
+  font-size: 12px;
+}
+
+.rd-time,
+.rd-collapsed-hint {
+  font-size: 12px;
+  color: #576f76;
+}
+
+/* Flairs */
+.rd-flair {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rd-flair.is-op { background: #e8f0fe; color: #0045ac; }
+.rd-flair.is-red { background: #fee2e2; color: #b91c1c; }
+.rd-flair.is-black { background: #e2e8f0; color: #1e293b; }
+.rd-flair.is-sem { background: #f1f4f6; color: #576f76; font-weight: 500; }
+
+.rd-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #1c1c1c;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.rd-body.is-muted {
+  color: #6b7c85;
+  font-style: italic;
+}
+
+/* Action Bar: ↑ score ↓  💬 回复  🔗 共享 */
+.rd-action-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -6px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.rd-vote-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.rd-vote-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #576f76;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.rd-vote-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+}
+
+.rd-vote-btn.is-up:hover,
+.rd-vote-btn.is-up.active {
+  background: #fff1ec;
+  color: #ff4500;
+}
+
+.rd-vote-btn.is-up.active svg {
+  fill: #ff4500;
+}
+
+.rd-vote-btn.is-down:hover,
+.rd-vote-btn.is-down.active {
+  background: #eef0ff;
+  color: #6a5cff;
+}
+
+.rd-vote-btn.is-down.active svg {
+  fill: #6a5cff;
+}
+
+.rd-vote-score {
+  min-width: 18px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f1a1c;
+  font-variant-numeric: tabular-nums;
+}
+
+.rd-vote-score.is-up { color: #ff4500; }
+.rd-vote-score.is-down { color: #6a5cff; }
+
+.rd-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #576f76;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.rd-action-btn:hover:not(:disabled),
+.rd-action-btn.is-active {
+  background: #eaedef;
+  color: #0f1a1c;
+}
+
+.rd-action-btn.is-danger:hover:not(:disabled) {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.rd-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rd-action-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.75;
+}
+
+.rd-confirm-bar {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  font-size: 12px;
+  color: #991b1b;
+  width: fit-content;
+}
+
+.rd-empty {
+  padding: 28px 12px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #576f76;
+}
+
+.rd-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.rd-load-more {
+  align-self: flex-start;
+  margin-left: 38px;
+}
+
+/* Course Detail Container Card */
+.bank-discussion-card {
+  margin-top: 18px;
+  padding: 22px 24px 24px;
+  border: 1px solid #e6ebf4;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   Dark / Hanger Mode
+   ========================================================================== */
+html.hanger-mode .rd-section {
+  --rd-line: rgba(148, 163, 184, 0.28);
+  --rd-line-hover: #60a5fa;
+}
+
+html.hanger-mode .bank-discussion-card,
+html.hanger-mode .rd-composer {
+  border-color: rgba(125, 211, 252, 0.18);
+  background: rgba(13, 24, 48, 0.88);
+}
+
+html.hanger-mode .rd-composer-foot {
+  background: transparent;
+}
+
+html.hanger-mode .rd-rb-strip,
+html.hanger-mode .rd-composer-rb-box,
+html.hanger-mode .rd-guest-bar {
+  border-color: rgba(125, 211, 252, 0.16);
+  background: rgba(10, 19, 38, 0.78);
+}
+
+html.hanger-mode .rd-section-title,
+html.hanger-mode .rd-author-btn,
+html.hanger-mode .rd-author-name,
+html.hanger-mode .rd-body,
+html.hanger-mode .rd-vote-score,
+html.hanger-mode .rd-rb-stat strong,
+html.hanger-mode .rd-composer textarea {
+  color: #eef2f9;
+}
+
+html.hanger-mode .rd-op-text {
+  color: #60a5fa;
+}
+
+html.hanger-mode .rd-time,
+html.hanger-mode .rd-collapsed-hint,
+html.hanger-mode .rd-rb-stat,
+html.hanger-mode .rd-action-btn,
+html.hanger-mode .rd-vote-btn,
+html.hanger-mode .rd-collapse-circle,
+html.hanger-mode .rd-filter-chip,
+html.hanger-mode .rd-empty {
+  color: #94a3b8;
+}
+
+html.hanger-mode .rd-count-pill,
+html.hanger-mode .rd-pill-btn,
+html.hanger-mode .rd-filter-chip.active,
+html.hanger-mode .rd-filter-chip:hover,
+html.hanger-mode .rd-action-btn:hover:not(:disabled),
+html.hanger-mode .rd-collapse-circle:hover {
+  background: rgba(148, 163, 184, 0.16);
+  color: #eef2f9;
+}
+
+html.hanger-mode .rd-pill-btn.is-primary {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+html.hanger-mode .rd-vote-btn.is-up:hover,
+html.hanger-mode .rd-vote-btn.is-up.active {
+  background: rgba(255, 69, 0, 0.18);
+  color: #ff6b35;
+}
+
+html.hanger-mode .rd-vote-score.is-up { color: #ff6b35; }
+
+html.hanger-mode .rd-vote-btn.is-down:hover,
+html.hanger-mode .rd-vote-btn.is-down.active {
+  background: rgba(106, 92, 255, 0.2);
+  color: #9b8fff;
+}
+
+html.hanger-mode .rd-vote-score.is-down { color: #9b8fff; }
+
+html.hanger-mode .rd-rb-choice,
+html.hanger-mode .rd-rb-preset,
+html.hanger-mode .rd-rb-semester-input {
+  border-color: rgba(125, 211, 252, 0.22);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2eeff;
+}
+
+html.hanger-mode .rd-flair.is-black {
+  background: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+}
+
+html.hanger-mode .rd-flair.is-sem {
+  background: rgba(148, 163, 184, 0.14);
+  color: #94a3b8;
+}
+
+html.hanger-mode .rd-rb-verdict.is-black { color: #cbd5e1; }
+html.hanger-mode .rd-rb-verdict.is-black i { background: #94a3b8; }
+
+@media (max-width: 640px) {
+  .bank-discussion-card {
+    padding: 16px 14px 18px;
+  }
+
+  .rd-children {
+    padding-left: 26px;
+  }
+
+  .rd-branch:not(:last-child)::before,
+  .rd-branch::after {
+    left: -12.75px;
+  }
+
+  .rd-branch::after {
+    width: 12px;
+    border-bottom-left-radius: 10px;
+  }
+
+  .rd-guest-bar {
+    border-radius: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* ==========================================================================
+   Comment / Issue / DM Markdown Typography & Composer Preview (.cmt-md)
+   ========================================================================== */
+.cmt-md {
+  font-size: 14px;
+  line-height: 1.62;
+  color: inherit;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.cmt-md.is-muted {
+  color: #6b7c85;
+  font-style: italic;
+}
+
+.cmt-md > :first-child {
+  margin-top: 0 !important;
+}
+
+.cmt-md > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.cmt-md-p {
+  margin: 0 0 6px;
+}
+
+.cmt-md-h {
+  margin: 10px 0 5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: inherit;
+}
+.cmt-md-h1 { font-size: 16.5px; }
+.cmt-md-h2 { font-size: 15.5px; }
+.cmt-md-h3 { font-size: 14.5px; }
+.cmt-md-h4 { font-size: 14px; }
+
+.cmt-md-list {
+  margin: 4px 0 6px;
+  padding-left: 20px;
+}
+
+.cmt-md-list li {
+  margin: 2px 0;
+}
+
+.cmt-md-list li > .cmt-md-p {
+  margin: 0;
+}
+
+.cmt-md-quote {
+  margin: 6px 0 8px;
+  padding: 5px 11px;
+  border-left: 3px solid #93b8f5;
+  border-radius: 0 6px 6px 0;
+  background: rgba(59, 130, 246, 0.06);
+  color: #4b5e78;
+}
+
+.cmt-md-hr {
+  margin: 10px 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cmt-md-link {
+  color: #0052cc;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cmt-md-link:hover {
+  color: #003d99;
+}
+
+.cmt-md-inline-code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #eef2f7;
+  color: #be185d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.cmt-md-code-block {
+  margin: 8px 0;
+  border: 1px solid #dce4f0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.cmt-md-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  border-bottom: 1px solid #e4ebf5;
+  background: #eef3fa;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5b6e87;
+  text-transform: lowercase;
+}
+
+.cmt-md-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #4b6182;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cmt-md-copy:hover {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+.cmt-md-copy svg {
+  width: 12px;
+  height: 12px;
+}
+
+.cmt-md-code-block pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+.cmt-md-table-wrap {
+  margin: 8px 0;
+  overflow-x: auto;
+}
+
+.cmt-md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.cmt-md-table th,
+.cmt-md-table td {
+  padding: 6px 10px;
+  border: 1px solid #dce4f0;
+  text-align: left;
+}
+
+.cmt-md-table th {
+  background: #f1f5fb;
+  font-weight: 700;
+}
+
+/* Inverted style inside blue DM bubble (mine) */
+.cmt-md.is-inverted .cmt-md-link {
+  color: #e0f2fe;
+}
+.cmt-md.is-inverted .cmt-md-inline-code {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+.cmt-md.is-inverted .cmt-md-quote {
+  border-left-color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.12);
+  color: #eff6ff;
+}
+.cmt-md.is-inverted .cmt-md-code-block {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.35);
+}
+.cmt-md.is-inverted .cmt-md-code-head {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.4);
+  color: #e2e8f0;
+}
+.cmt-md.is-inverted .cmt-md-copy,
+.cmt-md.is-inverted .cmt-md-code-block pre {
+  color: #f8fafc;
+}
+.cmt-md.is-inverted .katex,
+.cmt-md.is-inverted .katex * {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+.cmt-md.is-inverted .cmt-md-table th,
+.cmt-md.is-inverted .cmt-md-table td {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.cmt-md.is-inverted .cmt-md-table th {
+  background: rgba(255, 255, 255, 0.14);
+}
+.cmt-md.is-inverted .cmt-md-hr {
+  border-top-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Composer Preview Pane & Toggle */
+.rd-md-preview {
+  min-height: 58px;
+  padding: 11px 16px 8px;
+  color: #1c1c1c;
+}
+
+.rd-md-preview-empty {
+  font-size: 13px;
+  color: #82959b;
+}
+
+.rd-md-toggle {
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid #d9e1ea;
+  border-radius: 999px;
+  background: transparent;
+  color: #576f76;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.13s, color 0.13s, border-color 0.13s;
+}
+
+.rd-md-toggle:hover,
+.rd-md-toggle.active {
+  border-color: #93b8f5;
+  background: #edf4ff;
+  color: #0045ac;
+}
+
+/* Dark / Hanger Mode */
+html.hanger-mode .cmt-md-quote {
+  border-left-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.14);
+  color: #cbd5e1;
+}
+html.hanger-mode .cmt-md-link {
+  color: #60a5fa;
+}
+html.hanger-mode .cmt-md-inline-code {
+  background: rgba(148, 163, 184, 0.18);
+  color: #f9a8d4;
+}
+html.hanger-mode .cmt-md-code-block {
+  border-color: rgba(125, 211, 252, 0.2);
+  background: rgba(9, 17, 34, 0.88);
+}
+html.hanger-mode .cmt-md-code-head {
+  border-bottom-color: rgba(125, 211, 252, 0.15);
+  background: rgba(15, 27, 54, 0.9);
+  color: #94a3b8;
+}
+html.hanger-mode .cmt-md-code-block pre {
+  color: #e2e8f0;
+}
+html.hanger-mode .cmt-md-table th,
+html.hanger-mode .cmt-md-table td {
+  border-color: rgba(125, 211, 252, 0.2);
+}
+html.hanger-mode .cmt-md-table th {
+  background: rgba(30, 58, 138, 0.35);
+}
+html.hanger-mode .rd-md-preview {
+  color: #eef2f9;
+}
+html.hanger-mode .rd-md-toggle {
+  border-color: rgba(125, 211, 252, 0.22);
+  color: #94a3b8;
+}
+html.hanger-mode .rd-md-toggle.active,
+html.hanger-mode .rd-md-toggle:hover {
+  border-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.2);
+  color: #dbeafe;
+}
+
+
+/* KaTeX LaTeX Math Formula Layout */
+.cmt-md .katex-display,
+.ds-md .katex-display {
+  margin: 6px 0 !important;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.cmt-md .katex,
+.ds-md .katex {
+  font-size: 1.03em;
+}

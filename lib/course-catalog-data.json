@@ -1,0 +1,42 @@
+[
+  {
+    "code": "Q2400001",
+    "name": "示例通识课程（网络班）",
+    "credits": 2,
+    "category": "思维创新与管理沟通-管理沟通",
+    "college": "其他",
+    "mode": "网络班",
+    "totalCapacity": 200,
+    "teachers": [],
+    "sections": [
+      {
+        "className": "【网络班】示例通识课程-0001",
+        "teacher": "网络教师",
+        "capacity": 200,
+        "location": "",
+        "schedule": ""
+      }
+    ]
+  },
+  {
+    "code": "Q2400002",
+    "name": "示例线下选修课",
+    "credits": 1,
+    "category": "创新教育与职业发展",
+    "college": "示例学院",
+    "mode": "线下课",
+    "totalCapacity": 60,
+    "teachers": [
+      "示例教师"
+    ],
+    "sections": [
+      {
+        "className": "示例线下选修课-0001",
+        "teacher": "示例教师",
+        "capacity": 60,
+        "location": "教学楼-101",
+        "schedule": "星期二第9-10节{1-8周}"
+      }
+    ]
+  }
+]

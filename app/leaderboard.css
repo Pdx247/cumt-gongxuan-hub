@@ -1,0 +1,38 @@
+.bank-actions .rank-button { display:flex; align-items:center; justify-content:center; gap:5px; border:0; background:#f1f6ff; color:#406eae; white-space:nowrap; }
+.rank-button svg { width:16px; height:16px; }
+.mode-list .leaderboard-entry { background:#f7faff; border-color:#dae7fb; }
+.mode-list .leaderboard-entry>span,.leaderboard-icon { color:#b47a19; background:#fff5dc; }
+.leaderboard-icon { display:grid; place-items:center; width:46px; height:46px; border-radius:14px; }
+.leaderboard-icon svg { width:23px; height:23px; }
+.leaderboard-dialog .dialog-heading h2 { margin:0; font-size:21px; line-height:1.5; }
+.leaderboard-dialog .dialog-heading>div { min-width:0; }
+.leaderboard-dialog .dialog-heading small { line-height:1.5; overflow-wrap:anywhere; }
+.leaderboard-rule { display:flex; align-items:center; justify-content:flex-end; }
+.leaderboard-rule button { width:32px; height:32px; display:grid; place-items:center; flex:none; border:1px solid var(--line); border-radius:9px; color:#6484b1; background:#fff; cursor:pointer; }
+.leaderboard-rule svg { width:15px; height:15px; }
+.leaderboard-personal { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:15px 0 24px; padding:17px; border:1px solid #dce8fc; border-radius:13px; background:#f2f7ff; }
+.leaderboard-personal>div { display:grid; gap:6px; min-width:0; }
+.leaderboard-personal strong { color:#2d5895; font-size:14px; }
+.leaderboard-personal small { color:#7586a0; font-size:11px; }
+.leaderboard-personal button { flex:none; display:flex; align-items:center; gap:5px; padding:8px 0 8px 8px; border:0; color:var(--blue-deep); background:transparent; font-size:12px; cursor:pointer; }
+.leaderboard-personal svg { width:15px; height:15px; }
+.leaderboard-count { display:flex; gap:4px; align-items:center; color:#687a94; font-size:12px; }
+.leaderboard-count strong { color:var(--ink); }
+.leaderboard-count>span { margin-left:auto; font-size:11px; color:#8794a6; }
+.leaderboard-columns { display:flex; justify-content:space-between; padding:18px 12px 9px; color:#91a0b4; font-size:11px; border-bottom:1px solid var(--line); }
+.leaderboard-list { list-style:none; margin:0; padding:0; }
+.leaderboard-list li { display:grid; grid-template-columns:42px minmax(0,1fr) auto; align-items:center; gap:12px; padding:15px 10px; border-bottom:1px solid #f0f3f8; }
+.leaderboard-list li.is-me { background:#f5f9ff; }
+.leaderboard-position { position:relative; display:flex; align-items:center; justify-content:center; gap:4px; color:#7b899d; font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; }
+.leaderboard-position svg { width:16px; height:16px; }
+.leaderboard-position.rank-1 { color:#b37b13; }.leaderboard-position.rank-2 { color:#6f8eb8; }.leaderboard-position.rank-3 { color:#a5795a; }
+.leaderboard-name { display:flex; align-items:center; gap:7px; min-width:0; }.leaderboard-name strong { font-size:13px; overflow-wrap:anywhere; }
+.leaderboard-user-btn { display:inline-flex; align-items:center; gap:8px; min-width:0; padding:3px 8px 3px 3px; border:0; border-radius:999px; background:transparent; color:inherit; cursor:pointer; text-align:left; transition:background .15s,color .15s; }
+.leaderboard-user-btn:hover { background:#ebf3ff; color:var(--blue-deep); }
+.leaderboard-name>span:not(.user-lv-badge) { flex:none; color:#3978cc; background:#e8f1ff; padding:2px 5px; border-radius:4px; font-size:10px; }
+.leaderboard-score { display:grid; text-align:right; gap:3px; font-variant-numeric:tabular-nums; }.leaderboard-score>strong { color:#395b8b; font-size:19px; }.leaderboard-score small { font-weight:400; font-size:11px; color:#8795a8; }.leaderboard-score>span { color:#92a0b4; font-size:10px; }
+.leaderboard-state { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:235px; padding:24px 12px; text-align:center; gap:9px; color:#8290a4; font-size:13px; }.leaderboard-state h3 { margin:8px 0 0; color:#465b76; font-size:17px; }.leaderboard-state p { margin:0; }.leaderboard-state button { margin-top:9px; padding:9px 18px; border:1px solid #bad2f7; border-radius:8px; color:#3676d1; background:#f7faff; cursor:pointer; }.leaderboard-empty-icon { width:42px; height:42px; color:#bed2ee; }
+.leaderboard-state .review-spinner { border-color:#dce8fa; border-top-color:var(--blue); }
+.rank-sync-error { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:14px; padding:10px 13px; border-radius:9px; color:#a26821; background:#fff6e8; font-size:12px; }.rank-sync-error button { padding:0; border:0; color:#865014; background:transparent; text-decoration:underline; cursor:pointer; }
+@media(max-width:760px) { .bank-actions { flex-direction:column; gap:4px; }.bank-actions .rank-button { order:2; min-height:28px; padding:0 8px; font-size:11px; }.bank-actions .rank-button svg { width:13px; height:13px; } }
+@media(max-width:680px) { .leaderboard-dialog { margin:18px!important; width:calc(100% - 36px)!important; }.leaderboard-dialog .MuiDialogTitle-root { padding:20px 18px 12px; }.leaderboard-dialog .MuiDialogContent-root { padding:0 18px 20px; }.leaderboard-list li { grid-template-columns:35px minmax(0,1fr) auto; gap:8px; padding:14px 5px; }.leaderboard-personal { padding:13px; gap:8px; }.bank-actions .rank-button { min-height:30px; padding:0 9px; font-size:11px; }.bank-actions .rank-button svg { width:13px; height:13px; } }

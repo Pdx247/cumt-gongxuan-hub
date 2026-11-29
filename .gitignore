@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+/.venv
+
+# Build outputs
+/.next
+/.vinext
+/out
+/dist
+/build
+/coverage
+/services/java-backend/target
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+docs/server.md
+
+# Runtime & user data (never commit)
+/data/
+/public/sponsor-wechat*.jpg
+/release/
+*.csv
+*.xlsx
+*.log
+.DS_Store
+next-env.d.ts

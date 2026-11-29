@@ -1,4 +1,4 @@
-# CUMT 公选课备考平台（Java 后端版）
+# CUMT 公选课备考平台
 
 基于 **Next.js / React + TypeScript** 前端与 **Java 21 + Spring Boot 3.4 + PostgreSQL** 后端构建的高校公选课备考刷题社区平台。
 

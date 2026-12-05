@@ -130,6 +130,8 @@ DB_PASS="your-test-password" \
 mvn test
 ```
 
+在课程分配的 IP 环境中，可用[连通性测试脚本](services/java-backend/src/test/network/assigned-ip-smoke.sh)检查跨网段访问，用[浏览器测试脚本](services/java-backend/src/test/network/assigned-ip-browser.cjs)验证答题、模考交卷和 Issue 查询。
+
 ### 2. 启动前端（默认 `http://localhost:3000`）
 
 ```bash
